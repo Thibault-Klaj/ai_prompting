@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Prompt Library</title>
+  <meta name="description" content="A searchable library of AI prompt templates with a fill-in-the-blank builder." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Header -->
+    <header>
+      <div class="logo">AI <span>Prompt</span> Library</div>
+      <p>Searchable templates with a fill-in-the-blank builder. Click any card to open it.</p>
+      <div class="search-wrap">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input id="search" type="search" placeholder="Search prompts…" autocomplete="off" />
+      </div>
+    </header>
+
+    <!-- Category filter -->
+    <nav id="category-nav" aria-label="Filter by category"></nav>
+
+    <!-- Prompt grid -->
+    <main id="prompt-grid" aria-label="Prompt cards"></main>
+
+    <!-- Empty state -->
+    <div id="empty-state" hidden aria-live="polite">
+      <p>🔍</p>
+      <p>No prompts match your search.</p>
+    </div>
+
+  </div><!-- /.app -->
+
+  <!-- Modal -->
+  <div id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-panel">
+
+      <div class="modal-header">
+        <div>
+          <p id="modal-category"></p>
+          <h2 id="modal-title"></h2>
+        </div>
+        <button id="modal-close" aria-label="Close">&times;</button>
+      </div>
+
+      <p id="modal-desc"></p>
+      <div id="modal-tags" class="card-tags"></div>
+
+      <!-- Raw template -->
+      <div>
+        <p class="section-label">Template</p>
+        <pre id="modal-template" class="template-block"></pre>
+      </div>
+
+      <!-- Builder -->
+      <section id="builder-section" hidden>
+        <p class="section-label">Builder — fill in the blanks</p>
+        <div id="builder-fields"></div>
+        <p class="section-label" style="margin-top:.8rem">Result</p>
+        <textarea id="builder-output" spellcheck="false" readonly></textarea>
+      </section>
+
+      <!-- Actions -->
+      <div class="btn-row">
+        <button id="copy-raw"   class="btn btn-secondary">Copy Template</button>
+        <button id="copy-built" class="btn btn-primary"   hidden>Copy Result</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="prompts.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
